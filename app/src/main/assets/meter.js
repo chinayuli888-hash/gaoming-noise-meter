@@ -25,7 +25,7 @@ document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>tab(b.dataset.p
 window.goBack=()=>{if(menuFile){closeMenu(true);return true;}if(selecting){setSelecting(false);return true;}if(page!=='monitor'){tab('monitor');return true;}return false;};
 function settings(){
  ['auto','ai','lock'].forEach(k=>$(k).checked=cfg[k]);
- $('threshold').value=cfg.threshold; $('release').value=cfg.release; $('correction').value=Number(cfg.correction).toFixed(1);
+ $('threshold').value=cfg.threshold; $('quietTime').textContent=cfg.release+' 秒'; $('correction').value=Number(cfg.correction).toFixed(1);
  rangePaint();
 }
 $('appVersion').textContent=api.version();
@@ -39,7 +39,7 @@ window.updateResult=(message,showLink)=>{
 $('openRelease').onclick=()=>api.openRelease();
 function rangePaint(){let n=Number($('threshold').value); $('thresholdValue').textContent=n+' dB';
  $('threshold').style.setProperty('--pct',((n-20)/95*100)+'%');}
-['auto','ai','lock','release','threshold','correction'].forEach(k=>{
+['auto','ai','lock','threshold','correction'].forEach(k=>{
  $(k).onchange=()=>{
   let v=['auto','ai','lock'].indexOf(k)!==-1?$(k).checked:$(k).value;
   if(k==='correction' && (v==='' || !isFinite(Number(v)) || Math.abs(Number(v))>30)){

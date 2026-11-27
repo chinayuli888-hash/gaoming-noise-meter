@@ -261,7 +261,6 @@ public final class MainActivity extends Activity {
                 switch(key) {
                     case "auto": case "lock": case "ai": p.putBoolean(key,"true".equals(value)); break;
                     case "threshold": p.putInt(key,Math.max(20,Math.min(115,Integer.parseInt(value)))); break;
-                    case "release": int seconds=Integer.parseInt(value); if(seconds!=1 && seconds!=3 && seconds!=5 && seconds!=10)return; p.putInt(key,seconds); break;
                     case "correction": p.putInt(key,Math.max(-300,Math.min(300,(int)Math.round(Double.parseDouble(value)*10)))); break;
                     default:return;
                 }

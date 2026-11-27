@@ -8,6 +8,13 @@ import java.util.Arrays;
 /** A 100 ms mono PCM frame drives both the meter and the event gate. */
 final class AudioEngine {
     static final int RATE = 16000, FRAME = 1600, HISTORY = 600;
+    static final int QUIET_SECONDS = 5;
+    private static final int FRAMES_PER_SECOND = RATE / FRAME;
+    private static final int QUIET_FRAMES = QUIET_SECONDS * FRAMES_PER_SECOND;
+    private static final int MIN_FRAMES = 5 * FRAMES_PER_SECOND;
+    private static final int FRAME_BYTES = FRAME * 2;
+    // Leave headroom for the five-second release before the 32-bit RIFF length overflows.
+    private static final long ROLLOVER_FRAMES = (0xffffffffL - 36) / FRAME_BYTES - QUIET_FRAMES;
     final File directory;
     final double[] levels = new double[HISTORY];
     final long[] times = new long[HISTORY], events = new long[HISTORY];
@@ -21,6 +28,7 @@ final class AudioEngine {
     private File partial;
     long activeId;
     private int quietFrames, writtenFrames;
+    private boolean includedLead;
     private double eventPeak;
     private final double[] votes = new double[32];
 
@@ -40,7 +48,7 @@ final class AudioEngine {
         samples = 0; hasLead = false;
     }
     synchronized void process(short[] frame, long time, boolean auto, int threshold,
-                              int releaseSeconds, double correction, int label, float confidence) throws IOException {
+                              double correction, int label, float confidence) throws IOException {
         double power = energy(frame);
         current = db(power, correction);
         sumEnergy += power * Math.pow(10, correction / 10.0) * frame.length;
@@ -53,6 +61,10 @@ final class AudioEngine {
             for (int i=0; i<frame.length; i++) {
                 bytes[2*i]=(byte)frame[i]; bytes[2*i+1]=(byte)(frame[i]>>8);
             }
+            if (loud && out != null && writtenFrames >= ROLLOVER_FRAMES) {
+                finish();
+                hasLead = false; // The preceding file already contains the previous frame.
+            }
             if (out == null && loud) begin(time);
         }
         long event = 0;
@@ -61,7 +73,7 @@ final class AudioEngine {
             if (loud) { quietFrames = 0; event = activeId; } else quietFrames++;
             eventPeak = Math.max(eventPeak, current);
             if (label > 0 && label < votes.length && confidence > 0 && quietFrames <= 7) votes[label] += confidence;
-            if (quietFrames >= releaseSeconds * 10 || writtenFrames >= 6000) finish();
+            if (quietFrames >= QUIET_FRAMES) finish();
         }
         levels[index] = current; times[index] = time; events[index] = event;
         index = (index + 1) % HISTORY; count = Math.min(count + 1, HISTORY);
@@ -72,14 +84,15 @@ final class AudioEngine {
         if (directory.getUsableSpace() < 2L*1024*1024) throw new IOException("录音存储空间不足");
         long id = Math.max(time - (hasLead ? 200 : 100), lastId + 1);
         do {
-            partial = new File(directory, id + ".part");
+            partial = new File(directory, id + (hasLead ? ".lead.rec" : ".rec"));
             if (partial.createNewFile()) break;
             id++;
         } while (true);
         activeId = lastId = id; out = new RandomAccessFile(partial, "rw");
         out.write(header(0)); writtenFrames = 0; quietFrames = 0; eventPeak = 0;
         Arrays.fill(votes, 0);
-        if (hasLead) { out.write(lead); writtenFrames++; }
+        includedLead = hasLead;
+        if (includedLead) { out.write(lead); writtenFrames++; }
     }
     synchronized void pause() throws IOException { finish(); hasLead=false; }
     synchronized void finish() throws IOException {
@@ -88,9 +101,16 @@ final class AudioEngine {
         long id=activeId; activeId=0;
         int chosen=0;
         for (int i=1;i<votes.length;i++) if (votes[i]>votes[chosen]) chosen=i;
-        long keep = 44L + (writtenFrames - Math.max(0,quietFrames-2)) * (long)bytes.length;
+        if (writtenFrames - (includedLead ? 1 : 0) < MIN_FRAMES) {
+            file.close();
+            if (!partial.delete()) throw new IOException("无法清理未满五秒的录音");
+            return;
+        }
+        long payload=(long)writtenFrames * FRAME_BYTES;
         try {
-            file.setLength(keep); file.seek(0); file.write(header(keep-44));
+            file.setLength(44 + payload);
+            file.seek(0);
+            file.write(header(payload));
             file.getFD().sync();
         } finally { file.close(); }
         File target=new File(directory,id+"_"+Math.round(eventPeak*10)+"_"+chosen+".wav");
@@ -106,16 +126,22 @@ final class AudioEngine {
     }
     // Interrupted writes are sealed exactly once before any recording thread starts.
     void recover() {
-        File[] files=directory.listFiles((d,n)->n.matches("[0-9]+[.]part"));
+        File[] files=directory.listFiles((d,n)->n.matches("[0-9]+(?:[.]part|(?:[.]lead)?[.]rec)"));
         if (files==null) return;
         for (File f:files) {
             try {
                 long data=(f.length()-44)/2*2;
+                String name=f.getName();
+                if (name.endsWith(".rec")) {
+                    data=data / FRAME_BYTES * FRAME_BYTES;
+                    long minBytes=(MIN_FRAMES + (name.endsWith(".lead.rec") ? 1L : 0L)) * FRAME_BYTES;
+                    if (data < minBytes) { f.delete(); continue; }
+                }
                 if (data<=0) { f.delete(); continue; }
                 try (RandomAccessFile a=new RandomAccessFile(f,"rw")) {
                     a.setLength(44+data); a.seek(0); a.write(header(data)); a.getFD().sync();
                 }
-                f.renameTo(new File(directory,f.getName().replace(".part","_-1_0.wav")));
+                f.renameTo(new File(directory,name.substring(0,name.indexOf('.'))+"_-1_0.wav"));
             } catch(IOException ignored) { /* retry on next launch */ }
         }
     }

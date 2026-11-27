@@ -112,7 +112,7 @@ public final class MonitorService extends Service {
                 } else Meter.source=Meter.scene=ai?"识别暂不可用":"已关闭";
                 previousAi=ai;
                 Meter.audio.process(frame,System.currentTimeMillis(),Meter.prefs.getBoolean("auto",true),
-                    Meter.prefs.getInt("threshold",65),Meter.prefs.getInt("release",3),
+                    Meter.prefs.getInt("threshold",65),
                     Meter.prefs.getInt("correction",0)/10.0,ai && detector!=null?detector.label:0,
                     ai && detector!=null?detector.confidence:0);
             }

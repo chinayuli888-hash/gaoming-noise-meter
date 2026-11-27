@@ -17,7 +17,7 @@
 
 | 监测 | 录音片段 | 设置 |
 | --- | --- | --- |
-| <img src="https://github.com/chinayuli888-hash/gaoming-noise-meter-android/blob/v1.0.0-beta.1/docs/screenshots/monitor.png?raw=true" alt="实时监测" width="230"> | <img src="https://github.com/chinayuli888-hash/gaoming-noise-meter-android/blob/v1.0.0-beta.1/docs/screenshots/clips.png?raw=true" alt="录音片段" width="230"> | <img src="https://github.com/chinayuli888-hash/gaoming-noise-meter-android/blob/v1.0.0-beta.1/docs/screenshots/settings.png?raw=true" alt="监测设置" width="230"> |
+| <img src="https://github.com/chinayuli888-hash/gaoming-noise-meter/blob/v1.0.0-beta.1/docs/screenshots/monitor.png?raw=true" alt="实时监测" width="230"> | <img src="https://github.com/chinayuli888-hash/gaoming-noise-meter/blob/v1.0.0-beta.1/docs/screenshots/clips.png?raw=true" alt="录音片段" width="230"> | <img src="https://github.com/chinayuli888-hash/gaoming-noise-meter/blob/v1.0.0-beta.1/docs/screenshots/settings.png?raw=true" alt="监测设置" width="230"> |
 
 截图数据取自测试音频。安装包的 SHA-256 校验值见发行附件。
 

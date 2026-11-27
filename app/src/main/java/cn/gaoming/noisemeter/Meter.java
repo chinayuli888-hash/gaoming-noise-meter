@@ -23,7 +23,7 @@ final class Meter {
     static String settings() throws Exception {
         return new JSONObject().put("auto",prefs.getBoolean("auto",true))
           .put("lock",prefs.getBoolean("lock",true)).put("ai",prefs.getBoolean("ai",true))
-          .put("threshold",prefs.getInt("threshold",65)).put("release",prefs.getInt("release",3))
+          .put("threshold",prefs.getInt("threshold",65)).put("release",AudioEngine.QUIET_SECONDS)
           .put("correction",prefs.getInt("correction",0)/10.0).toString();
     }
     static File clip(String id) {
