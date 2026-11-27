@@ -30,12 +30,15 @@ final class Meter {
         if(id==null || !id.matches("[0-9]{1,18}_-?[0-9]{1,5}_[0-9]{1,2}[.]wav")) return null;
         File f=new File(audio.directory,id); return f.isFile()?f:null;
     }
+    static File[] savedClips() {
+        File[] files=audio.directory.listFiles((d,n)->clip(n)!=null);
+        return files==null?new File[0]:files;
+    }
     static JSONArray clips() throws Exception {
-        File[] files=audio.directory.listFiles((d,n)->n.endsWith(".wav"));
-        JSONArray list=new JSONArray(); if(files==null) return list;
+        File[] files=savedClips();
+        JSONArray list=new JSONArray();
         Arrays.sort(files,(a,b)->b.getName().compareTo(a.getName()));
         for(File file:files) {
-            if(clip(file.getName())==null) continue;
             String[] parts=file.getName().replace(".wav","").split("_");
             int id=Integer.parseInt(parts[2]);
             list.put(new JSONObject().put("file",file.getName()).put("time",Long.parseLong(parts[0]))
