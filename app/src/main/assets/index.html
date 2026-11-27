@@ -1,0 +1,36 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file: 'unsafe-inline'; img-src 'self' data:; connect-src 'none'"><title>高明建筑 · 噪声测量仪</title><link rel="stylesheet" href="meter.css"></head><body>
+<header><div class="heading"><div class="brand">高明建筑</div><h1 id="title">噪声测量仪</h1></div></header>
+<main>
+<section id="monitor" aria-label="监测">
+<div class="layout"><div class="primary">
+<article class="card readout"><div class="row"><h2>实时声级 <small>· 估算</small></h2><span id="status" class="status">待监测</span></div>
+<div class="number"><strong id="db">—</strong><span>dB</span></div>
+<div class="stats"><div><small>平均</small><b id="avg">—</b></div><div><small>最高</small><b id="max">—</b></div></div></article>
+</div><div class="secondary">
+<article class="card chart"><div class="row"><h2>声音趋势</h2><small>近 60 秒</small></div>
+<div id="plot" aria-label="最近一分钟声音曲线"></div><p id="plotHint" class="hint">开始监测后显示曲线</p></article>
+<article class="card identify"><div><small>疑似声源</small><strong id="source">等待监测</strong></div><div><small>环境推测</small><strong id="scene">等待监测</strong></div></article>
+</div></div><p id="error" role="alert" hidden></p><button class="action" id="toggle"><span id="toggleIcon"></span><span id="toggleText">开始监测</span></button></section>
+<section id="recordings" hidden aria-label="录音片段"><div class="recordTools" id="recordTools" hidden>
+<span id="clipCount" role="status"></span><div><button id="clearClips">清空全部</button><button id="selectClips">多选</button></div></div>
+<div id="clipList"></div>
+<div id="mergeBar" hidden><button id="mergeClips" class="action" disabled>合并导出 WAV</button></div>
+<div id="clipMenu" class="menuBackdrop" hidden><div class="menuPanel" role="dialog" aria-modal="true" aria-labelledby="menuTitle">
+<h2 id="menuTitle">录音操作</h2><button data-do="export">导出音频</button><button data-do="delete">删除这段录音</button><button data-do="dismiss">取消</button></div></div>
+</section>
+<section id="settings" hidden aria-label="监测设置">
+<div class="card settingCard">
+<label class="setting"><b>自动录音</b><input id="auto" type="checkbox" role="switch" class="switch"></label>
+<div class="setting sliderrow"><label for="threshold">触发阈值</label><output id="thresholdValue" for="threshold">65 dB</output></div>
+<input class="range" type="range" min="20" max="115" step="1" id="threshold" aria-label="自动录音触发阈值">
+<label class="setting last"><span>安静后结束</span><select id="release"><option value="1">1 秒</option><option value="3">3 秒</option><option value="5">5 秒</option><option value="10">10 秒</option></select></label></div>
+<div class="card settingCard"><div class="setting"><b>声级校准</b></div><label class="setting last"><span>读数修正<small>可对照声级计调校</small></span><span class="numEdit"><input inputmode="decimal" type="number" min="-30" max="30" step="0.1" id="correction" aria-label="读数修正，单位分贝"> dB</span></label></div>
+<div class="card settingCard"><label class="setting"><span>锁屏继续监测</span><input type="checkbox" role="switch" id="lock" class="switch"></label>
+<label class="setting last"><span>声源与环境判断</span><input type="checkbox" role="switch" id="ai" class="switch"></label></div>
+<div class="card settingCard versionCard"><div class="setting"><span>软件版本</span><strong id="appVersion"></strong></div>
+<div class="updateRow"><span id="updateStatus" role="status" aria-live="polite">正式版</span><button id="checkUpdate">检查更新</button></div>
+<button id="openRelease" hidden>打开发行页</button></div>
+<div class="private"><span class="i" data-i="lock"></span>录音仅保存在本机</div>
+</section></main>
+<nav aria-label="页面导航"><button data-page="monitor" aria-current="page"><span class="i" data-i="activity"></span>监测</button><button data-page="recordings"><span class="i" data-i="tape"></span>片段</button><button data-page="settings"><span class="i" data-i="settings"></span>设置</button></nav>
+<script src="meter.js"></script></body></html>

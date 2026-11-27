@@ -1,0 +1,15 @@
+plugins { id 'com.android.application' }
+android {
+    namespace 'cn.gaoming.noisemeter'
+    compileSdk 35
+    defaultConfig {
+        applicationId 'cn.gaoming.noisemeter'
+        minSdk 26
+        targetSdk 35
+        versionCode 3
+        versionName '1.0.1'
+    }
+    compileOptions { sourceCompatibility JavaVersion.VERSION_1_8; targetCompatibility JavaVersion.VERSION_1_8 }
+    androidResources { noCompress += 'tflite' }
+}
+dependencies { implementation 'com.google.ai.edge.litert:litert:1.4.1' }
