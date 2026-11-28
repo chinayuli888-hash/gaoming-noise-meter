@@ -124,22 +124,39 @@ function closeMenu(restoreFocus){
 }
 function openMenu(file,time){
  menuFile=file;$('menuTitle').textContent=time+' · 录音操作';
- $('clipMenu').hidden=false;$('clipMenu').querySelector('[data-do=export]').focus();
+ $('clipActions').hidden=false;$('labelForm').hidden=true;
+ $('clipMenu').hidden=false;$('clipActions').querySelector('[data-do=rename]').focus();
 }
 $('clipMenu').onclick=e=>{
  const button=e.target.closest('[data-do]');
  if(!button && e.target!==$('clipMenu'))return;
+ if(button && button.dataset.do==='rename'){
+  const clip=clips.find(c=>c.file===menuFile);
+  if(!clip){closeMenu(false);return;}
+  $('menuTitle').textContent=timeOf(clip.time)+' · 自我标记';
+  $('clipActions').hidden=true;$('labelForm').hidden=false;
+  const input=$('clipLabel');input.value=clip.label;input.focus();input.select();
+  return;
+ }
  const file=menuFile;closeMenu(true);
  if(!button)return;
  if(button.dataset.do==='export')api.exportAudio(file);
  if(button.dataset.do==='delete')api.remove(file);
 };
+$('labelForm').onsubmit=e=>{
+ e.preventDefault();
+ if(!menuFile || $('labelForm').hidden)return;
+ const error=api.renameClip(menuFile,$('clipLabel').value.trim());
+ if(error){api.tip(error);return;}
+ update();closeMenu(true);
+};
 $('clipMenu').onkeydown=e=>{
- if(e.key==='Escape'){closeMenu(true);return;}
+ if(e.key==='Escape'){e.preventDefault();closeMenu(true);return;}
  if(e.key!=='Tab')return;
- const buttons=$('clipMenu').querySelectorAll('button');
- if(e.shiftKey && document.activeElement===buttons[0]){e.preventDefault();buttons[2].focus();}
- else if(!e.shiftKey && document.activeElement===buttons[2]){e.preventDefault();buttons[0].focus();}
+ const panel=$('labelForm').hidden?$('clipActions'):$('labelForm');
+ const controls=panel.querySelectorAll('input,button'),first=controls[0],last=controls[controls.length-1];
+ if(e.shiftKey && document.activeElement===first){e.preventDefault();last.focus();}
+ else if(!e.shiftKey && document.activeElement===last){e.preventDefault();first.focus();}
 };
 function renderClips(){
  updateToolbar();
@@ -154,7 +171,9 @@ function renderClips(){
   if(group!==previous){html+='<h2 class="date">'+group+'</h2>';previous=group;}
   const time=timeOf(c.time), playback=!selecting && live.player===c.file;
   const active=playback && live.playing;
-  const summary='<b>'+time+'　'+c.label+'</b><small>峰值 '+(c.peak<0?'—':c.peak.toFixed(1)+' dB')+' · '+Math.max(0.1,Math.round(c.ms/100)/10)+' 秒</small>';
+  const label=c.label.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+  const heading='<b>'+time+'　'+label+'</b>';
+  const summary=heading+'<small>峰值 '+(c.peak<0?'—':c.peak.toFixed(1)+' dB')+' · '+Math.max(0.1,Math.round(c.ms/100)/10)+' 秒</small>';
   const chosen=selecting?checked.has(c.file):(playback || expanded===c.file);
   html+='<article class="card clip'+(chosen?' selected':'')+'" data-file="'+c.file+'">';
   if(selecting){
@@ -162,11 +181,11 @@ function renderClips(){
   }else{
    html+='<div class="cliphead"><button class="play" data-do="play" aria-label="'+(active?'暂停':'播放')+' '+time+'">'+icon(active?'pause':'play')+'</button>';
    if(playback){
-    html+='<div class="clipInfo"><div class="playingLine"><b>'+time+'</b><small id="clock"></small></div><div class="wavebox"><canvas id="wave" aria-hidden="true"></canvas><input id="seek" aria-label="回放进度" type="range" min="0" max="'+c.ms+'" step="50" value="0"></div></div>';
+    html+='<div class="clipInfo"><div class="playingLine">'+heading+'<small id="clock"></small></div><div class="wavebox"><canvas id="wave" aria-hidden="true"></canvas><input id="seek" aria-label="回放进度" type="range" min="0" max="'+c.ms+'" step="50" value="0"></div></div>';
    }else{
     html+='<button class="clipInfo" data-do="play">'+summary+'</button>';
    }
-   html+='<button class="more" data-do="more" aria-haspopup="dialog" aria-label="'+time+' 的录音操作">•••</button></div>';
+   html+='<button class="more" data-do="more" aria-haspopup="dialog" aria-label="'+time+' 的录音操作"><svg viewBox="0 0 16 10" aria-hidden="true"><circle cx="2" cy="5" r="1.4"/><circle cx="8" cy="5" r="1.4"/><circle cx="14" cy="5" r="1.4"/></svg></button></div>';
   }
   html+='</article>';
  });

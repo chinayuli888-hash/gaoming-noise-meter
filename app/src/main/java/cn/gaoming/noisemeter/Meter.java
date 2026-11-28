@@ -13,9 +13,11 @@ final class Meter {
     static volatile boolean playback=false;
     static volatile AudioEngine audio;
     static SharedPreferences prefs;
+    private static SharedPreferences clipLabels;
     static synchronized void init(Context context) {
         if(audio!=null) return;
         prefs=context.getSharedPreferences("options",Context.MODE_PRIVATE);
+        clipLabels=context.getSharedPreferences("clip_labels",Context.MODE_PRIVATE);
         File dir=new File(context.getFilesDir(),"clips");
         if(!dir.isDirectory()) dir.mkdirs();
         AudioEngine engine=new AudioEngine(dir); engine.recover(); audio=engine;
@@ -34,6 +36,21 @@ final class Meter {
         File[] files=audio.directory.listFiles((d,n)->clip(n)!=null);
         return files==null?new File[0]:files;
     }
+    static synchronized String renameClip(String file,String label) {
+        if(clip(file)==null) return "片段已不存在";
+        if(label==null) return "请输入声音名称";
+        SharedPreferences.Editor edit=clipLabels.edit();
+        if(label.isEmpty()) edit.remove(file);
+        else edit.putString(file,label);
+        edit.apply();
+        synchronized(audio) { audio.revision++; }
+        return "";
+    }
+    static synchronized boolean deleteClip(File file) {
+        if(!file.delete() && file.exists()) return false;
+        if(clipLabels.contains(file.getName())) clipLabels.edit().remove(file.getName()).apply();
+        return true;
+    }
     static JSONArray clips() throws Exception {
         File[] files=savedClips();
         JSONArray list=new JSONArray();
@@ -41,9 +58,10 @@ final class Meter {
         for(File file:files) {
             String[] parts=file.getName().replace(".wav","").split("_");
             int id=Integer.parseInt(parts[2]);
+            String detected=id>0 && id<SourceDetector.NAMES.length?"疑似"+SourceDetector.NAMES[id]:"暂无法判断";
             list.put(new JSONObject().put("file",file.getName()).put("time",Long.parseLong(parts[0]))
                 .put("peak",Integer.parseInt(parts[1])/10.0)
-                .put("label",id>0 && id<SourceDetector.NAMES.length?"疑似"+SourceDetector.NAMES[id]:"暂无法判断")
+                .put("label",clipLabels.getString(file.getName(),detected))
                 .put("ms",Math.max(0,(file.length()-44)*1000/(AudioEngine.RATE*2))));
         }
         return list;
