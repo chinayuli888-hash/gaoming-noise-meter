@@ -30,7 +30,7 @@ public final class MonitorService extends Service {
         PendingIntent open=PendingIntent.getActivity(this,1,new Intent(this,MainActivity.class),flags);
         PendingIntent stop=PendingIntent.getService(this,2,new Intent(this,MonitorService.class).setAction(STOP),flags);
         return new Notification.Builder(this,"meter").setSmallIcon(R.drawable.ic_notify)
-            .setContentTitle("高明建筑 · 噪声测量仪").setContentText(text)
+            .setContentTitle(getString(R.string.app_name)).setContentText(text)
             .setOnlyAlertOnce(true).setOngoing(true).setContentIntent(open)
             .addAction(new Notification.Action.Builder(null,"结束监测",stop).build()).build();
     }

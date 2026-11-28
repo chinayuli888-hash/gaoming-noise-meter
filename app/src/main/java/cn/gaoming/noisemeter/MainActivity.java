@@ -55,7 +55,7 @@ public final class MainActivity extends Activity {
         try { web=new WebView(this); }
         catch(RuntimeException unavailable) {
             new AlertDialog.Builder(this).setTitle("需要 Android 系统 WebView")
-                .setMessage("请在系统应用设置中启用或更新 Android System WebView，然后重新打开噪声测量仪。")
+                .setMessage(getString(R.string.webview_required, getString(R.string.app_name)))
                 .setCancelable(false).setNegativeButton("关闭",(d,w)->finish())
                 .setPositiveButton("系统应用设置",(d,w)->{
                     startActivity(new Intent(Settings.ACTION_APPLICATION_SETTINGS)); finish();

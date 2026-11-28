@@ -11,7 +11,7 @@ const paths={
 };
 function icon(key){return '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true">'+paths[key]+'</svg>';}
 document.querySelectorAll('[data-i]').forEach(el=>el.innerHTML=icon(el.dataset.i));
-const titles={monitor:'噪声测量仪',recordings:'录音片段',settings:'监测设置'};
+const titles={monitor:document.title,recordings:'录音片段',settings:'监测设置'};
 let page='monitor', cfg=JSON.parse(api.settings()), live={}, clips=[], revision=-1, expanded='', wave=[], waveFile='', lastPlot='', lastClipState='', dots={};
 let selecting=false, menuFile='', checked=new Set(), savedTimes=new Set();
 function tab(name){
