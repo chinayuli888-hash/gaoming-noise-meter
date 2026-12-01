@@ -4,6 +4,10 @@
 
 用手机查看现场声级和最近一分钟的曲线，自动保留超过阈值的声音。适合记录风机启停、施工敲击或办公室里的间歇异响。
 
+**安卓 1.0.7（新签名）**　[下载 APK](https://github.com/chinayuli888-hash/gaoming-noise-meter/releases/download/v1.0.7/Gaoming-Noise-Meter-1.0.7_2026-12-02.apk) · [软件介绍与使用说明](https://github.com/chinayuli888-hash/gaoming-noise-meter/releases/download/v1.0.7/Gaoming-Noise-Meter-Guide-1.0.7_2026-12-02.md) · [发行核查](https://github.com/chinayuli888-hash/gaoming-noise-meter/releases/download/v1.0.7/Gaoming-Noise-Meter-Validation-1.0.7_2026-12-02.md) · [宣传海报](https://github.com/chinayuli888-hash/gaoming-noise-meter/releases/download/v1.0.7/Gaoming-Noise-Meter-Poster-1.0.7_2026-12-02.png) · [SHA-256 校验](https://github.com/chinayuli888-hash/gaoming-noise-meter/releases/download/v1.0.7/SHA256SUMS_1.0.7_2026-12-02.txt) · [发行页](https://github.com/chinayuli888-hash/gaoming-noise-meter/releases/tag/v1.0.7)
+
+已安装新签名 1.0.5 或 1.0.6 可直接覆盖。原签名 1.0.4 可保留，并另行安装新版。
+
 **安卓 1.0.6（新签名）**　[下载 APK](https://github.com/chinayuli888-hash/gaoming-noise-meter/releases/download/v1.0.6/Gaoming-Noise-Meter-1.0.6_2026-12-01.apk) · [发行说明](https://github.com/chinayuli888-hash/gaoming-noise-meter/releases/tag/v1.0.6) · [SHA-256 校验](https://github.com/chinayuli888-hash/gaoming-noise-meter/releases/download/v1.0.6/SHA256SUMS_1.0.6_2026-12-01.txt)
 
 新增两个录音时长滑条。最短录音可设为 5–60 秒，连续低于阈值的停止等待可设为 5–30 秒。已安装新签名 1.0.5 可直接覆盖。
@@ -24,7 +28,7 @@
 
 | 实时监测 | 录音片段 | 监测设置 |
 | --- | --- | --- |
-| <img src="screenshots/monitor.png" width="230" alt="声级数值和一分钟声音曲线"> | <img src="screenshots/clips.png" width="230" alt="录音片段、波形回放与导出"> | <img src="screenshots/settings.png" width="230" alt="录音阈值、声级校准和锁屏设置"> |
+| <img src="https://github.com/chinayuli888-hash/gaoming-noise-meter/releases/download/v1.0.7/Gaoming-Noise-Meter-1.0.7-01-Monitor_2026-12-02.png" width="230" alt="声级数值和一分钟声音曲线"> | <img src="https://github.com/chinayuli888-hash/gaoming-noise-meter/releases/download/v1.0.7/Gaoming-Noise-Meter-1.0.7-02-Recordings_2026-12-02.png" width="230" alt="录音片段、波形回放与导出"> | <img src="https://github.com/chinayuli888-hash/gaoming-noise-meter/releases/download/v1.0.7/Gaoming-Noise-Meter-1.0.7-03-Settings_2026-12-02.png" width="230" alt="录音阈值、声级校准和锁屏设置"> |
 
 截图使用测试音频展示读数与录音列表。
 
