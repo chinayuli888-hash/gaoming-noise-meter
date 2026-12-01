@@ -16,7 +16,12 @@
 <div id="clipList"></div>
 <div id="mergeBar" hidden><button id="mergeClips" class="action" disabled>合并导出 WAV</button></div>
 <div id="clipMenu" class="menuBackdrop" hidden><div class="menuPanel" role="dialog" aria-modal="true" aria-labelledby="menuTitle">
-<h2 id="menuTitle">录音操作</h2><button data-do="export">导出音频</button><button data-do="delete">删除这段录音</button><button data-do="dismiss">取消</button></div></div>
+<h2 id="menuTitle">录音操作</h2>
+<div id="clipActions"><button data-do="rename">自我标记（重命名）</button><button data-do="export">导出音频</button><button data-do="delete">删除这段录音</button><button data-do="dismiss">取消</button></div>
+<form id="labelForm" hidden><label for="clipLabel">声音名称</label>
+<input id="clipLabel" type="text" autocomplete="off" enterkeyhint="done" aria-describedby="labelHint">
+<p id="labelHint" class="hint">清空后保存，可恢复自动识别名称。</p>
+<div class="labelButtons"><button type="button" data-do="dismiss">取消</button><button type="submit">保存</button></div></form></div></div>
 </section>
 <section id="settings" hidden aria-label="监测设置">
 <div class="card settingCard">

@@ -200,7 +200,7 @@ public final class MainActivity extends Activity {
                 for(File file:files) if(file.getName().equals(playingFile)) { releasePlayer(); break; }
                 clipTasks.execute(()->{
                     int failed=0;
-                    for(File file:files) if(!file.delete() && file.exists()) failed++;
+                    for(File file:files) if(!Meter.deleteClip(file)) failed++;
                     synchronized(Meter.audio){ Meter.audio.revision++; }
                     int remaining=failed;
                     runOnUiThread(()->say(remaining>0?"有 "+remaining+" 段未能删除，请重试":"录音已删除"));
@@ -249,6 +249,7 @@ public final class MainActivity extends Activity {
             catch(Exception e){return "{}";}
         }
         @JavascriptInterface public String clips(){try{return Meter.clips().toString();}catch(Exception e){return "[]";}}
+        @JavascriptInterface public String renameClip(String file,String label){return Meter.renameClip(file,label);}
         @JavascriptInterface public String waveform(String file){try{return Meter.wave(file);}catch(Exception e){return "[]";}}
         @JavascriptInterface public void start(){runOnUiThread(()->begin());}
         @JavascriptInterface public void stop(){runOnUiThread(()->{
