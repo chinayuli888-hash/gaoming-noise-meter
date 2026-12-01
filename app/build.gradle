@@ -3,7 +3,7 @@ android {
     namespace 'cn.gaoming.noisemeter'
     compileSdk 35
     defaultConfig {
-        applicationId 'cn.gaoming.noisemeter'
+        applicationId 'cn.gaoming.noisemeter.android'
         minSdk 26
         targetSdk 35
         versionCode 7
