@@ -54,19 +54,21 @@ function chart(){
  const history=live.history||[], running=live.mode==='running';
  const end=running?Date.now():(history.length?history[history.length-1][0]:Date.now());
  const rows=history.filter(p=>p[0]>=end-60000);
- const key=[history.length,end>>9,live.event,revision,cfg.threshold,cfg.auto].join('/');
+ const plot=$('plot'), W=Math.max(200,plot.clientWidth), H=Math.max(90,plot.clientHeight);
+ const key=[W,H,history.length,end>>9,live.event,revision,cfg.threshold,cfg.auto].join('/');
  if(lastPlot===key)return;lastPlot=key;
  const scale=rows.map(p=>p[1]); scale.push(cfg.threshold,40,80);
  const lo=Math.max(0,Math.floor(Math.min.apply(null,scale)/10)*10);
  const hi=Math.max(lo+20,Math.ceil(Math.max.apply(null,scale)/10)*10);
- const W=360,L=32,R=352,T=17,B=121;
+ const L=31,R=W-8,T=17,B=H-22, mid=(L+R)/2;
  const xx=t=>L+(t-(end-60000))/60000*(R-L);
  const yy=v=>B-(v-lo)/(hi-lo)*(B-T);
- let svg='<svg viewBox="0 0 360 145" role="group" aria-label="声级趋势"><text x="4" y="12" fill="#b1b7b8" font-size="10">dB</text>';
- for(let v=lo;v<=hi;v+=hi-lo>70?20:10){const y=yy(v);svg+='<path stroke="#353d40" d="M32 '+y+'H352"/><text x="25" y="'+(y+3)+'" text-anchor="end" fill="#b1b7b8" font-size="10">'+v+'</text>';}
- [0,15,30,45,60].forEach(t=>{let x=L+(R-L)*t/60;svg+='<path stroke="#30373a" d="M'+x+' 17V121"/>';});
- svg+='<g fill="#b1b7b8" font-size="10"><text x="32" y="138">−60 s</text><text x="192" y="138" text-anchor="middle">−30 s</text><text x="352" y="138" text-anchor="end">现在</text></g>';
- if(cfg.auto){const y=yy(cfg.threshold);svg+='<path stroke="#ffcc66" stroke-dasharray="5 4" d="M32 '+y+'H352"/><text x="351" y="'+(y-3)+'" text-anchor="end" fill="#ffcc66" font-size="10">'+cfg.threshold+' dB</text>';}
+ const gridStep=hi-lo>70 || H<144?20:10;
+ let svg='<svg viewBox="0 0 '+W+' '+H+'" role="group" aria-label="声级趋势"><text x="4" y="12" fill="#b1b7b8" font-size="10">dB</text>';
+ for(let v=lo;v<=hi;v+=gridStep){const y=yy(v);svg+='<path stroke="#353d40" d="M'+L+' '+y+'H'+R+'"/><text x="25" y="'+(y+3)+'" text-anchor="end" fill="#b1b7b8" font-size="10">'+v+'</text>';}
+ [0,15,30,45,60].forEach(t=>{let x=L+(R-L)*t/60;svg+='<path stroke="#30373a" d="M'+x+' '+T+'V'+B+'"/>';});
+ svg+='<g fill="#b1b7b8" font-size="10"><text x="'+L+'" y="'+(H-5)+'">−60 s</text><text x="'+mid+'" y="'+(H-5)+'" text-anchor="middle">−30 s</text><text x="'+R+'" y="'+(H-5)+'" text-anchor="end">现在</text></g>';
+ if(cfg.auto){const y=yy(cfg.threshold);svg+='<path stroke="#ffcc66" stroke-dasharray="5 4" d="M'+L+' '+y+'H'+R+'"/><text x="'+(R-1)+'" y="'+(y-3)+'" text-anchor="end" fill="#ffcc66" font-size="10">'+cfg.threshold+' dB</text>';}
  let line='',prev=0;dots={};
  rows.forEach(p=>{line+=(p[0]-prev>1400?'M':'L')+xx(p[0]).toFixed(1)+' '+yy(p[1]).toFixed(1)+' ';prev=p[0];if(p[2] && (p[2]===live.event || savedTimes.has(p[2])) && (!dots[p[2]]||dots[p[2]][1]<p[1]))dots[p[2]]=p;});
  svg+='<path fill="none" stroke="#ecf0ee" stroke-width="1.8" stroke-linejoin="round" d="'+line+'"/>';
@@ -229,4 +231,5 @@ function update(){
  $('toggleIcon').innerHTML=icon(active?'stop':'play');$('error').textContent=live.err||'';$('error').hidden=!live.err;chart();
  }else if(page==='recordings'){let key=live.player+'/'+live.playing;if(key!==lastClipState){lastClipState=key;renderClips();}else playerProgress();}
 }
+window.addEventListener('resize',()=>{if(page==='monitor')chart();});
 update();setInterval(()=>{if(!document.hidden)update();},350);

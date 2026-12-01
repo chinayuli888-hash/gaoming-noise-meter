@@ -2,15 +2,15 @@
 <header><div class="heading"><div class="brand">高明建筑</div><h1 id="title">高明噪声测量仪</h1></div></header>
 <main>
 <section id="monitor" aria-label="监测">
-<div class="layout"><div class="primary">
+<div class="layout">
 <article class="card readout"><div class="row"><h2>实时声级 <small>· 估算</small></h2><span id="status" class="status">待监测</span></div>
 <div class="number"><strong id="db">—</strong><span>dB</span></div>
 <div class="stats"><div><small>平均</small><b id="avg">—</b></div><div><small>最高</small><b id="max">—</b></div></div></article>
-</div><div class="secondary">
+
 <article class="card chart"><div class="row"><h2>声音趋势</h2><small>近 60 秒</small></div>
 <div id="plot" aria-label="最近一分钟声音曲线"></div><p id="plotHint" class="hint">开始监测后显示曲线</p></article>
 <article class="card identify"><div><small>疑似声源</small><strong id="source">等待监测</strong></div><div><small>环境推测</small><strong id="scene">等待监测</strong></div></article>
-</div></div><p id="error" role="alert" hidden></p><button class="action" id="toggle"><span id="toggleIcon"></span><span id="toggleText">开始监测</span></button></section>
+<button class="action" id="toggle"><span id="toggleIcon"></span><span id="toggleText">开始监测</span></button></div><p id="error" role="alert" hidden></p></section>
 <section id="recordings" hidden aria-label="录音片段"><div class="recordTools" id="recordTools" hidden>
 <span id="clipCount" role="status"></span><div><button id="clearClips">清空全部</button><button id="selectClips">多选</button></div></div>
 <div id="clipList"></div>
