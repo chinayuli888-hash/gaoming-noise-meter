@@ -23,10 +23,14 @@ function tab(name){
 }
 document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>tab(b.dataset.page));
 window.goBack=()=>{if(menuFile){closeMenu(true);return true;}if(selecting){setSelecting(false);return true;}if(page!=='monitor'){tab('monitor');return true;}return false;};
+const rangeUnits={threshold:'dB',minDuration:'秒',release:'秒'};
 function settings(){
  ['auto','ai','lock'].forEach(k=>$(k).checked=cfg[k]);
- $('threshold').value=cfg.threshold; $('quietTime').textContent=cfg.release+' 秒'; $('correction').value=Number(cfg.correction).toFixed(1);
- rangePaint();
+ Object.keys(rangeUnits).forEach(k=>{
+  $(k).value=cfg[k];
+  rangePaint(k);
+ });
+ $('correction').value=Number(cfg.correction).toFixed(1);
 }
 $('appVersion').textContent=api.version();
 $('checkUpdate').onclick=()=>{
@@ -37,9 +41,14 @@ window.updateResult=(message,showLink)=>{
  $('checkUpdate').disabled=false;$('updateStatus').textContent=message;$('openRelease').hidden=!showLink;
 };
 $('openRelease').onclick=()=>api.openRelease();
-function rangePaint(){let n=Number($('threshold').value); $('thresholdValue').textContent=n+' dB';
- $('threshold').style.setProperty('--pct',((n-20)/95*100)+'%');}
-['auto','ai','lock','threshold','correction'].forEach(k=>{
+function rangePaint(k){
+ const input=$(k), min=Number(input.min), max=Number(input.max);
+ const valueText=input.value+' '+rangeUnits[k];
+ $(k+'Value').textContent=valueText;
+ input.setAttribute('aria-valuetext',valueText);
+ input.style.setProperty('--pct',((Number(input.value)-min)/(max-min)*100)+'%');
+}
+['auto','ai','lock','correction'].concat(Object.keys(rangeUnits)).forEach(k=>{
  $(k).onchange=()=>{
   let v=['auto','ai','lock'].indexOf(k)!==-1?$(k).checked:$(k).value;
   if(k==='correction' && (v==='' || !isFinite(Number(v)) || Math.abs(Number(v))>30)){
@@ -48,7 +57,8 @@ function rangePaint(){let n=Number($('threshold').value); $('thresholdValue').te
   api.save(k,String(v));cfg=JSON.parse(api.settings());settings();lastPlot='';
  };
 });
-$('threshold').oninput=rangePaint; settings();
+Object.keys(rangeUnits).forEach(k=>$(k).oninput=()=>rangePaint(k));
+settings();
 $('toggle').onclick=()=>{if(live.mode==='running')api.stop();else if(live.mode==='idle')api.start();};
 function chart(){
  const history=live.history||[], running=live.mode==='running';

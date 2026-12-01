@@ -25,8 +25,15 @@ final class Meter {
     static String settings() throws Exception {
         return new JSONObject().put("auto",prefs.getBoolean("auto",true))
           .put("lock",prefs.getBoolean("lock",true)).put("ai",prefs.getBoolean("ai",true))
-          .put("threshold",prefs.getInt("threshold",65)).put("release",AudioEngine.QUIET_SECONDS)
+          .put("threshold",prefs.getInt("threshold",65))
+          .put("minDuration",minDuration()).put("release",release())
           .put("correction",prefs.getInt("correction",0)/10.0).toString();
+    }
+    static int minDuration() {
+        return AudioEngine.clampMinDuration(prefs.getInt("minDuration",AudioEngine.DEFAULT_SECONDS));
+    }
+    static int release() {
+        return AudioEngine.clampRelease(prefs.getInt("release",AudioEngine.DEFAULT_SECONDS));
     }
     static File clip(String id) {
         if(id==null || !id.matches("[0-9]{1,18}_-?[0-9]{1,5}_[0-9]{1,2}[.]wav")) return null;

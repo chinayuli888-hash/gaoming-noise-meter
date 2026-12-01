@@ -16,8 +16,9 @@ public class RecordingGateTest {
         for (int i=0; i<LOUD.length; i++) LOUD[i]=(short)(i%2==0 ? 16384 : -16384);
     }
     private long time=1700000000000L;
+    private int minDuration=5, release=5;
     private void feed(AudioEngine engine,short[] samples,int frames) throws IOException {
-        for (int i=0;i<frames;i++) engine.process(samples,time+=100,true,65,0,0,0);
+        for (int i=0;i<frames;i++) engine.process(samples,time+=100,true,65,minDuration,release,0,0,0);
     }
     private File[] clips() {
         File[] files=storage.getRoot().listFiles((dir,name)->name.endsWith(".wav"));
@@ -64,7 +65,7 @@ public class RecordingGateTest {
         feed(engine,QUIET,1);feed(engine,LOUD,49);engine.pause();
         assertEquals(0,storage.getRoot().list().length);
         feed(engine,LOUD,50);engine.pause();assertFrames(clips()[0],50);
-        feed(engine,LOUD,1);engine.process(QUIET,time+=100,false,65,0,0,0);
+        feed(engine,LOUD,1);engine.process(QUIET,time+=100,false,65,minDuration,release,0,0,0);
         assertEquals(1,storage.getRoot().list().length);
     }
     @Test public void interruptedRecordingsAndExistingFilesSurviveUpgradeCorrectly() throws Exception {
@@ -88,7 +89,66 @@ public class RecordingGateTest {
     @Test public void thresholdEqualityIsAnImmediateTrigger() throws Exception {
         AudioEngine engine=new AudioEngine(storage.getRoot());
         short[] exact=new short[AudioEngine.FRAME]; // Zero energy maps to a clamped reading of 0 dB.
-        engine.process(exact,time,true,0,0,0,0);
+        engine.process(exact,time,true,0,minDuration,release,0,0,0);
         assertTrue(engine.activeId!=0);engine.pause();
+    }
+    @Test public void activeClipKeepsItsMinimumAndNextClipUsesNewQuietWindow() throws Exception {
+        AudioEngine engine=new AudioEngine(storage.getRoot());
+        minDuration=60;
+        feed(engine,QUIET,1);
+        feed(engine,LOUD,1);
+        minDuration=5; release=30;
+        feed(engine,QUIET,598);
+        assertTrue(engine.activeId!=0); // 59.9 s from trigger, plus one pre-roll frame.
+        feed(engine,QUIET,1);
+        assertEquals(0,engine.activeId);
+        assertFrames(clips()[0],601);
+
+        feed(engine,LOUD,1);
+        release=5;
+        feed(engine,QUIET,299);
+        assertTrue(engine.activeId!=0);
+        feed(engine,LOUD,1);
+        feed(engine,QUIET,299);
+        assertTrue(engine.activeId!=0);
+        feed(engine,QUIET,1);
+        assertEquals(0,engine.activeId);
+        assertFrames(clips()[1],602); // Pre-roll, trigger, 29.9 s, trigger, 30 s.
+    }
+    @Test public void pauseAndRecoveryUseTheMinimumRecordedWhenTheClipStarted() throws Exception {
+        File dir=storage.getRoot(), recovery=storage.newFolder("recovery");
+        AudioEngine engine=new AudioEngine(dir);
+        minDuration=12;
+        feed(engine,QUIET,1);
+        feed(engine,LOUD,119);
+        minDuration=5;
+        long first=engine.activeId;
+        File[] parts=dir.listFiles((d,n)->n.endsWith(".rec"));
+        assertEquals(1,parts.length);
+        Files.copy(parts[0].toPath(),new File(recovery,parts[0].getName()).toPath());
+        engine.pause();
+        assertEquals(0,clips().length);
+
+        minDuration=12;
+        feed(engine,LOUD,120);
+        long second=engine.activeId;
+        parts=dir.listFiles((d,n)->n.endsWith(".rec"));
+        assertEquals(1,parts.length);
+        Files.copy(parts[0].toPath(),new File(recovery,parts[0].getName()).toPath());
+        engine.pause();
+        assertFrames(clips()[0],120);
+
+        new AudioEngine(recovery).recover();
+        assertEquals(1,recovery.list().length);
+        assertFalse(new File(recovery,first+"_-1_0.wav").exists());
+        assertFrames(new File(recovery,second+"_-1_0.wav"),120);
+    }
+    @Test public void recordingSettingsClampAtTheSupportedBounds() {
+        assertEquals(5,AudioEngine.clampMinDuration(-1));
+        assertEquals(60,AudioEngine.clampMinDuration(61));
+        assertEquals(17,AudioEngine.clampMinDuration(17));
+        assertEquals(5,AudioEngine.clampRelease(4));
+        assertEquals(30,AudioEngine.clampRelease(31));
+        assertEquals(11,AudioEngine.clampRelease(11));
     }
 }

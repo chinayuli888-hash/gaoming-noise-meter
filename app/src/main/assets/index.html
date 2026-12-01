@@ -28,8 +28,10 @@
 <label class="setting"><b>自动录音</b><input id="auto" type="checkbox" role="switch" class="switch"></label>
 <div class="setting sliderrow"><label for="threshold">触发阈值</label><output id="thresholdValue" for="threshold">65 dB</output></div>
 <input class="range" type="range" min="20" max="115" step="1" id="threshold" aria-label="自动录音触发阈值">
-<div class="setting"><span>最短录音时长</span><strong>5 秒</strong></div>
-<div class="setting last"><span>连续低于阈值后停止</span><strong id="quietTime">5 秒</strong></div></div>
+<div class="setting sliderrow"><label for="minDuration">最短录音时长</label><output id="minDurationValue" for="minDuration">5 秒</output></div>
+<input class="range" type="range" min="5" max="60" step="1" value="5" id="minDuration">
+<div class="setting sliderrow"><label for="release">连续低于阈值后停止</label><output id="releaseValue" for="release">5 秒</output></div>
+<input class="range" type="range" min="5" max="30" step="1" value="5" id="release"></div>
 <div class="card settingCard"><div class="setting"><b>声级校准</b></div><label class="setting last"><span>读数修正<small>可对照声级计调校</small></span><span class="numEdit"><input inputmode="decimal" type="number" min="-30" max="30" step="0.1" id="correction" aria-label="读数修正，单位分贝"> dB</span></label></div>
 <div class="card settingCard"><label class="setting"><span>锁屏继续监测</span><input type="checkbox" role="switch" id="lock" class="switch"></label>
 <label class="setting last"><span>声源与环境判断</span><input type="checkbox" role="switch" id="ai" class="switch"></label></div>
