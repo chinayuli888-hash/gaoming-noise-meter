@@ -4,7 +4,11 @@
 
 用手机查看现场声级和最近一分钟的曲线，自动保留超过阈值的声音。适合记录风机启停、施工敲击或办公室里的间歇异响。
 
-**安卓正式版 1.0.4**　[下载 APK](https://github.com/chinayuli888-hash/gaoming-noise-meter/releases/download/v1.0.4/Gaoming-Noise-Meter-1.0.4.apk) · [查看发行说明](https://github.com/chinayuli888-hash/gaoming-noise-meter/releases/tag/v1.0.4) · [1.0 首发海报](https://github.com/chinayuli888-hash/gaoming-noise-meter/releases/download/v1.0.0/Gaoming-Noise-Meter-Poster-1.0.0.png) · [1.0.3 APK](https://github.com/chinayuli888-hash/gaoming-noise-meter/releases/download/v1.0.3/Gaoming-Noise-Meter-1.0.3.apk)
+**安卓 1.0.5 图标修正版（新签名）**　[下载 APK](https://github.com/chinayuli888-hash/gaoming-noise-meter/releases/download/v1.0.5/Gaoming-Noise-Meter-1.0.5-IconFix_2026-12-01.apk) · [发行说明](https://github.com/chinayuli888-hash/gaoming-noise-meter/releases/tag/v1.0.5) · [SHA-256 校验](https://github.com/chinayuli888-hash/gaoming-noise-meter/releases/download/v1.0.5/SHA256SUMS_1.0.5_IconFix_2026-12-01.txt)
+
+已安装新签名 1.0.3、1.0.4 或早期 1.0.5 可直接覆盖。原签名应用可与新版本并存，旧录音和设置仍可在原应用中使用。
+
+**安卓正式版 1.0.4（原签名）**　[下载 APK](https://github.com/chinayuli888-hash/gaoming-noise-meter/releases/download/v1.0.4/Gaoming-Noise-Meter-1.0.4.apk) · [查看发行说明](https://github.com/chinayuli888-hash/gaoming-noise-meter/releases/tag/v1.0.4) · [1.0 首发海报](https://github.com/chinayuli888-hash/gaoming-noise-meter/releases/download/v1.0.0/Gaoming-Noise-Meter-Poster-1.0.0.png) · [1.0.3 APK](https://github.com/chinayuli888-hash/gaoming-noise-meter/releases/download/v1.0.3/Gaoming-Noise-Meter-1.0.3.apk)
 
 ## 安装与系统要求
 
@@ -42,9 +46,15 @@
 
 ## 软件版本与更新
 
+图标修正版沿用 1.0.5 版本号。已安装早期 1.0.5 时，可用本页的图标修正版链接手动下载并覆盖。
+
 打开「设置」，在页面下方可查看已安装的软件版本。点「检查更新」会查询官方 GitHub 正式发行版。发现新版时点「打开发行页」即可下载 APK，连接失败时可重试。监测、录音、回听和声源判断都在本机运行，检查更新只读取公开版本信息。
 
-桌面图标沿用照度计算器的炭黑暖金仪表外框和「高明建筑」字标，上半部以声波区分噪声测量仪。
+桌面图标在 1.0.5 图标修正版中采用金色耳朵、两道折线和「高明建筑」字样。
+
+<img src="screenshots/Gaoming-Noise-Meter-1.0.5-Launcher-Icon_2026-12-01.png" width="96" height="96" alt="高明噪声测量仪 1.0.5 黑底金色耳朵图标">
+
+原签名 1.0.4 的图标以声波仪表和「高明建筑」为标识。
 
 <img src="screenshots/icon.png" width="96" height="96" alt="上为声波仪表，下为高明建筑的安卓桌面图标">
 
