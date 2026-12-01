@@ -4,13 +4,13 @@
 
 用手机查看现场声级和最近一分钟的曲线，自动保留超过阈值的声音。适合记录风机启停、施工敲击或办公室里的间歇异响。
 
-**安卓正式版 1.0.3**　[下载 APK](https://github.com/chinayuli888-hash/gaoming-noise-meter/releases/download/v1.0.3/Gaoming-Noise-Meter-1.0.3.apk) · [查看发行说明](https://github.com/chinayuli888-hash/gaoming-noise-meter/releases/tag/v1.0.3) · [1.0 首发海报](https://github.com/chinayuli888-hash/gaoming-noise-meter/releases/download/v1.0.0/Gaoming-Noise-Meter-Poster-1.0.0.png)
+**安卓正式版 1.0.4**　[下载 APK](https://github.com/chinayuli888-hash/gaoming-noise-meter/releases/download/v1.0.4/Gaoming-Noise-Meter-1.0.4.apk) · [查看发行说明](https://github.com/chinayuli888-hash/gaoming-noise-meter/releases/tag/v1.0.4) · [1.0 首发海报](https://github.com/chinayuli888-hash/gaoming-noise-meter/releases/download/v1.0.0/Gaoming-Noise-Meter-Poster-1.0.0.png) · [1.0.3 APK](https://github.com/chinayuli888-hash/gaoming-noise-meter/releases/download/v1.0.3/Gaoming-Noise-Meter-1.0.3.apk)
 
 ## 安装与系统要求
 
 适用于 Android 8.0（API 26）及以上的手机和平板。设备需要麦克风，并启用系统 WebView。一个 APK 同时包含 ARM 32/64 位及 x86 32/64 位架构。
 
-下载 APK 后在手机上打开安装。首次点「开始监测」时允许麦克风访问。Android 13 及以上若需要通知栏操作，可一并允许通知。已安装 1.0.2、1.0.1、1.0.0 或 1.0 测试版的手机可直接覆盖升级，保留本机录音和触发阈值。
+下载 APK 后在手机上打开安装。首次点「开始监测」时允许麦克风访问。Android 13 及以上若需要通知栏操作，可一并允许通知。已安装正式 1.0.3 的设备可直接覆盖安装。已在 Android 8 模拟器检查覆盖安装与样本录音保留。
 
 ## 软件截图
 
